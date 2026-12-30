@@ -222,6 +222,10 @@ li::marker { color: var(--accent); }
 .certificate-image-wrap { min-height: 0; flex: 1; background: white; padding: 12px; }
 .certificate-image { display: block; width: 100%; height: 100%; object-fit: contain; }
 .embedded-page-frame { width: 100%; flex: 1; min-height: 0; border: 0; background: white; }
+/* Increase desktop type by 12% over the existing 1.1 scale. */
+@media screen and (min-width: 1051px) {
+    :root { --type-scale: 1.232; }
+}
 @media (min-width: 1450px) { .hero { padding-top: 90px; } }
 @media (max-width: 1050px) {
     .hero { grid-template-columns: 220px minmax(0, 1fr); gap: 30px; }

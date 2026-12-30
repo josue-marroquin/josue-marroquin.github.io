@@ -28,21 +28,28 @@
                 "experience": "Work Experience",
                 "xeroxRole": "RPA Developer / Solution Architect / Forward Deployed Engineer / Business Consultant",
                 "january2022": "Jan. 2022",
-                "november2026": "Nov. 2026",
+
+                "december2026": "Dec. 2026",
                 "responsibilities": "Key responsibilities:",
                 "xeroxDiscovery": "Led 28 automation opportunities from discovery to delivery, achieving a 100% implementation rate by translating stakeholder requirements into feasibility assessments, solution dependencies, risk analyses, exception scenarios, and acceptance criteria.",
                 "xeroxDevelopment": "Developed and deployed 48 business process automations using UiPath and Python, integrating with enterprise systems, APIs, and databases to streamline workflows, reduce manual effort, and enhance operational efficiency.",
                 "xeroxReliability": "Implemented structured logging, input validation, exception handling, monitoring, and root-cause analysis to ensure high reliability and maintainability of automation solutions.",
-                "xeroxEfficiency": "Reduced cycle times by 80% saving approximately 100 hours per month across 48 business processes through maintainable UiPath and Python automations, reusable libraries, frameworks, and software components.",
+
+                "xeroxEfficiency": "Reduced cycle times by 60% saving approximately 100 hours per month across 48 business processes through maintainable UiPath and Python automations, reusable libraries, frameworks, and software components.",
                 "xeroxValidation": "Shortened solution validation cycles by 40% by developing proofs of concept, process flows, technical specifications, and solution-design documentation that aligned business and engineering stakeholders before implementation.",
-                "xeroxIncidents": "Achieved 98% successful run rate and reduced production incidents by 85% through structured logging, input validation, exception handling, monitoring, root-cause analysis, and continuous optimization.",
+
+                "xeroxIncidents": "Achieved 94% successful run rate and reduced production incidents by 85% through structured logging, input validation, exception handling, monitoring, root-cause analysis, and continuous optimization.",
                 "xeroxUat": "Increased first-cycle UAT pass rate to 90% and accelerated release readiness by 80% by validating business scenarios, documenting defects, coordinating remediation and verifying acceptance criteria before deployment.",
                 "xeroxReleases": "Coordinated 32 production releases and database migrations, overseeing implementation, backups, backlog refinement, release coordination, Agile Release Train activities, and PI Planning.",
                 "alliedRole": "Web & RPA Developer",
                 "june2017": "Jun. 2017",
                 "december2021": "Dec. 2021",
-                "alliedDelivery": "Delivered 26 web, RPA, reporting, and data-integration solutions that reduced manual effort and reporting times by 75% through requirements analysis, technical design, development, testing, and production deployment.",
+
+                "alliedDelivery": "Delivered 26 Web services, tools and applications",
+                "alliedRPA": "Developed and maintained RPA solutions that automated repetitive tasks and improved efficiency.",
+
                 "alliedData": "Improved data availability and quality across eight workflows by designing and deploying ETL/ELT pipelines and database integrations.",
+
                 "alliedMaintenance": "Reduced maintenance turnaround times by 50% across four web applications through code analysis, remediation planning, code reviews, documentation, Scrum delivery, deployment, and post-production support.",
                 "education": "Education",
                 "technicalDegree": "Technical Degree in Software Development",
@@ -244,20 +251,23 @@
                 "experience": "Experiencia laboral",
                 "xeroxRole": "Desarrollador RPA / Arquitecto de soluciones / Ingeniero de implementación en cliente / Consultor de negocios",
                 "january2022": "Ene. 2022",
-                "november2026": "Nov. 2026",
+
+                "december2026": "Dic. 2026",
                 "responsibilities": "Responsabilidades principales:",
                 "xeroxDiscovery": "Lideré 28 oportunidades de automatización desde el análisis inicial hasta la entrega, con una tasa de implementación del 100 %, al convertir los requisitos de las partes interesadas en evaluaciones de viabilidad, dependencias de la solución, análisis de riesgos, escenarios de excepción y criterios de aceptación.",
                 "xeroxDevelopment": "Desarrollé e implementé 48 automatizaciones de procesos de negocio con UiPath y Python, integradas con sistemas empresariales, API y bases de datos para optimizar los flujos de trabajo, reducir el esfuerzo manual y mejorar la eficiencia operativa.",
                 "xeroxReliability": "Implementé registros estructurados, validación de entradas, manejo de excepciones, monitoreo y análisis de causa raíz para garantizar la fiabilidad y facilidad de mantenimiento de las soluciones de automatización.",
-                "xeroxEfficiency": "Reduje los tiempos de ciclo en un 80 %, con un ahorro aproximado de 100 horas mensuales en 48 procesos de negocio, mediante automatizaciones mantenibles de UiPath y Python, bibliotecas reutilizables, marcos de trabajo y componentes de software.",
+                "xeroxEfficiency": "Reduje los tiempos de ciclo en un 60 %, con un ahorro aproximado de 100 horas mensuales en 48 procesos de negocio, mediante automatizaciones mantenibles de UiPath y Python, bibliotecas reutilizables, marcos de trabajo y componentes de software.",
                 "xeroxValidation": "Acorté los ciclos de validación de soluciones en un 40 % mediante pruebas de concepto, flujos de procesos, especificaciones técnicas y documentación de diseño que alinearon a las áreas de negocio e ingeniería antes de la implementación.",
-                "xeroxIncidents": "Alcancé una tasa de ejecución exitosa del 98 % y reduje los incidentes en producción en un 85 % mediante registros estructurados, validación de entradas, manejo de excepciones, monitoreo, análisis de causa raíz y optimización continua.",
+                "xeroxIncidents": "Alcancé una tasa de ejecución exitosa del 94 % y reduje los incidentes en producción en un 85 % mediante registros estructurados, validación de entradas, manejo de excepciones, monitoreo, análisis de causa raíz y optimización continua.",
                 "xeroxUat": "Elevé al 90 % la tasa de aprobación del primer ciclo de pruebas de aceptación de usuario (UAT) y aceleré en un 80 % la preparación de versiones mediante la validación de escenarios de negocio, documentación de defectos, coordinación de correcciones y verificación de los criterios de aceptación antes del despliegue.",
                 "xeroxReleases": "Coordiné 32 despliegues en producción y migraciones de bases de datos, supervisando la implementación, los respaldos, el refinamiento del trabajo pendiente, la coordinación de versiones, las actividades del tren de entrega ágil (Agile Release Train) y la planificación de incrementos de programa (PI Planning).",
                 "alliedRole": "Desarrollador web y RPA",
                 "june2017": "Jun. 2017",
                 "december2021": "Dic. 2021",
-                "alliedDelivery": "Entregué 26 soluciones web, RPA, de informes e integración de datos que redujeron el esfuerzo manual y los tiempos de generación de informes en un 75 %, mediante análisis de requisitos, diseño técnico, desarrollo, pruebas y despliegue en producción.",
+
+                "alliedDelivery": "Entregué 26 servicios web, herramientas y aplicaciones",
+                "alliedRPA": "Desarrollé y mantuve soluciones RPA que automatizaron tareas repetitivas y mejoraron la eficiencia.",
                 "alliedData": "Mejoré la disponibilidad y calidad de los datos en ocho flujos de trabajo mediante el diseño e implementación de procesos ETL/ELT e integraciones de bases de datos.",
                 "alliedMaintenance": "Reduje los tiempos de respuesta de mantenimiento en un 50 % en cuatro aplicaciones web mediante análisis y revisión de código, planificación de correcciones, documentación, entregas con Scrum, despliegue y soporte posterior a la puesta en producción.",
                 "education": "Educación",
@@ -515,7 +525,7 @@
 
 
 Object.assign(translations.en, {
-    pageTitle: 'Josue Marroquin | Automation & Software Engineer', businessAnalysisTag: 'Business analysis', webAppTag: 'Web app', aiAgentsTag: 'AI agents', dataPipelinesTag: 'Data pipelines', liveDataTag: 'Live data',
+    pageTitle: 'Josue Marroquin | Automation & Software Engineer', strategyTag: 'Strategy', realTimeAnalyticsTag: 'Real time analytics', webServicesTag: 'Web services', businessAnalysisTag: 'Business analysis', webAppTag: 'Web app', aiAgentsTag: 'AI agents', dataPipelinesTag: 'Data pipelines', liveDataTag: 'Live data',
     aiDevelopmentCategory: 'AI development', automationCategory: 'Automation & productivity', languagesCategory: 'Programming languages', frameworksCategory: 'Frameworks', databasesCategory: 'Databases & querying', cloudCategory: 'Cloud & serverless', versionControlCategory: 'Version control', promptEngineeringSkill: 'Prompt Engineering', agenticAutomationSkill: 'Agentic Automation', aiDevelopmentSkill: 'AI Assisted Development',
     skipContent: 'Skip to content', navigation: 'Main navigation', aboutNav: 'About', projectsNav: 'Projects', experienceNav: 'Experience', stackNav: 'Stack',
     heroEyebrow: 'AUTOMATION · SOFTWARE · BUSINESS', heroRole: 'Process Automation Engineer\nForward Deployed Engineer & Business Consultant',
@@ -531,7 +541,7 @@ Object.assign(translations.en, {
     backToTop: 'Back to top', projectCaseStudy: 'PROJECT CASE STUDY', closeProject: 'Close project', filterResults: '{number} projects shown'
 });
 Object.assign(translations.es, {
-    pageTitle: 'Josue Marroquin | Automatización e Ingeniería de Software', businessAnalysisTag: 'Análisis de negocio', webAppTag: 'Aplicación web', aiAgentsTag: 'Agentes de IA', dataPipelinesTag: 'Flujos de datos', liveDataTag: 'Datos en vivo',
+    pageTitle: 'Josue Marroquin | Automatización e Ingeniería de Software', strategyTag: 'Estrategia', realTimeAnalyticsTag: 'Análisis en tiempo real', webServicesTag: 'Servicios web', businessAnalysisTag: 'Análisis de negocio', webAppTag: 'Aplicación web', aiAgentsTag: 'Agentes de IA', dataPipelinesTag: 'Flujos de datos', liveDataTag: 'Datos en vivo',
     aiDevelopmentCategory: 'Desarrollo con IA', automationCategory: 'Automatización y productividad', languagesCategory: 'Lenguajes de programación', frameworksCategory: 'Frameworks', databasesCategory: 'Bases de datos y consultas', cloudCategory: 'Nube y serverless', versionControlCategory: 'Control de versiones', promptEngineeringSkill: 'Ingeniería de prompts', agenticAutomationSkill: 'Automatización con agentes', aiDevelopmentSkill: 'Desarrollo asistido por IA',
     skipContent: 'Saltar al contenido', navigation: 'Navegación principal', aboutNav: 'Perfil', projectsNav: 'Proyectos', experienceNav: 'Experiencia', stackNav: 'Tecnologías',
     heroEyebrow: 'AUTOMATIZACIÓN · SOFTWARE · NEGOCIOS', heroRole: 'Ingeniero de Automatización de Procesos\nForward Deployed Engineer y Consultor de Negocios',
@@ -545,6 +555,12 @@ Object.assign(translations.es, {
     kpiPlanned: 'Un proyecto enfocado en herramientas para el seguimiento y mantenimiento de indicadores clave de rendimiento. El caso de estudio detallado y la demo están en preparación.',
     nextStep: '¿TIENES UN PROCESO POR MEJORAR?', closingTitle: 'Hagamos que funcione mejor.', closingCopy: 'Automatización, integraciones y software diseñados para necesidades reales de negocio.', connectLinkedIn: 'Conectar en LinkedIn',
     backToTop: 'Volver arriba', projectCaseStudy: 'CASO DE ESTUDIO', closeProject: 'Cerrar proyecto', filterResults: '{number} proyectos visibles'
+});
+
+// Keep English experience copy editable in HTML across initialization and language switches.
+document.querySelectorAll('#experience [data-i18n]').forEach(element => {
+    const text = element.textContent.replace(/\s+/g, ' ').trim();
+    if (text) translations.en[element.dataset.i18n] = text;
 });
 
 let currentLanguage = 'en';
@@ -684,6 +700,6 @@ navigationLinks.forEach(link => link.addEventListener('click', () => {
 }));
 document.getElementById('copyright-year').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-image-carousel]').forEach(initializeImageCarousel);
-setTheme(savedPreference('portfolio-theme', 'night'));
+setTheme(savedPreference('portfolio-theme', 'day'));
 setLanguage(savedPreference('cv-language', 'en'));
 updateNavigation();
