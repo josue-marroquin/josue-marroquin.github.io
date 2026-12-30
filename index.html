@@ -1,852 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Josue Marroquin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #f8fbff;
-            --bg-soft: #edf4fb;
-            --panel: rgba(255, 255, 255, 0.92);
-            --panel-light: rgba(248, 250, 252, 0.9);
-            --skill-card-background: linear-gradient(180deg, #ffffff 0%, #eef6ff 100%);
-            --text: #0f172a;
-            --muted: #64748b;
-            --accent: #0ea5e9;
-            --accent-2: #14b8a6;
-            --accent-dark: #0369a1;
-            --border: rgba(148, 163, 184, 0.24);
-            --card-border: rgba(148, 163, 184, 0.18);
-            --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
-            --font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            --font-display: "Space Grotesk", Inter, sans-serif;
-            --body-background:
-                radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 28rem),
-                linear-gradient(135deg, #f8fbff 0%, #edf4fb 52%, #f8fafc 100%);
-            --heading-gradient: linear-gradient(90deg, #0f172a 0%, #0369a1 54%, #14b8a6 100%);
-            --control-background: linear-gradient(135deg, var(--accent-dark), #14b8a6);
-            --control-color: #ffffff;
-            --control-shadow: 0 14px 30px rgba(14, 165, 233, 0.26);
-            --active-border: rgba(14, 165, 233, 0.45);
-            --active-background: rgba(14, 165, 233, 0.10);
-            --hover-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-            --summary-border: rgba(14, 165, 233, 0.24);
-            --summary-heading-border: rgba(14, 165, 233, 0.35);
-            --video-background:
-                linear-gradient(135deg, rgba(14, 165, 233, 0.10), rgba(20, 184, 166, 0.08)),
-                var(--panel-light);
-            --video-border: rgba(14, 165, 233, 0.38);
-            --pdf-background: #f8fbff;
-        }
-
-        body[data-theme="night"] {
-            --bg: #0b1020;
-            --bg-soft: #111827;
-            --panel: rgba(17, 24, 39, 0.88);
-            --panel-light: rgba(30, 41, 59, 0.78);
-            --skill-card-background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%);
-            --text: #e5e7eb;
-            --muted: #9ca3af;
-            --accent: #22d3ee;
-            --accent-2: #a3e635;
-            --accent-dark: #22d3ee;
-            --border: rgba(148, 163, 184, 0.22);
-            --card-border: rgba(148, 163, 184, 0.22);
-            --shadow: 0 18px 45px rgba(0, 0, 0, 0.26);
-            --body-background:
-                radial-gradient(circle at top left, rgba(34, 211, 238, 0.18), transparent 32rem),
-                radial-gradient(circle at bottom right, rgba(163, 230, 53, 0.10), transparent 26rem),
-                linear-gradient(135deg, var(--bg), #020617 70%);
-            --heading-gradient: linear-gradient(90deg, #f8fafc 0%, #22d3ee 54%, #a3e635 100%);
-            --control-background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            --control-color: #020617;
-            --control-shadow: 0 14px 30px rgba(34, 211, 238, 0.22);
-            --active-border: rgba(34, 211, 238, 0.42);
-            --active-background: rgba(34, 211, 238, 0.10);
-            --hover-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
-            --summary-border: rgba(34, 211, 238, 0.34);
-            --summary-heading-border: rgba(34, 211, 238, 0.35);
-            --video-background:
-                linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(163, 230, 53, 0.08)),
-                var(--panel-light);
-            --video-border: rgba(34, 211, 238, 0.42);
-            --pdf-background: #020617;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            color: var(--text);
-            background: var(--body-background);
-            min-height: 100vh;
-            transition: background 180ms ease, color 180ms ease;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .page-shell {
-            width: min(1180px, 100%);
-            margin: 0 auto;
-            padding: 1.5rem;
-        }
-
-        .hero {
-            margin: 0;
-            color: var(--text);
-            text-align: center;
-            padding: 2rem 0 0.25rem;
-        }
-
-        .hero::before {
-            content: none;
-        }
-
-        h1 {
-            display: inline-block;
-            color: transparent;
-            font-family: var(--font-display);
-            margin: 0;
-            font-size: clamp(2.6rem, 6vw, 5.4rem);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: 0;
-            background: var(--heading-gradient);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        h2 {
-            color: var(--text);
-            font-family: var(--font-display);
-            margin: 0 0 0.9rem;
-            font-size: 0.92rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        h2::before {
-            content: none;
-        }
-
-        h3 {
-            color: var(--accent);
-            margin: 0 0 8px;
-            font-size: 1rem;
-        }
-
-        p {
-            margin: 0 0 10px;
-            color: var(--muted);
-        }
-
-        strong {
-            color: var(--text);
-            font-weight: 700;
-        }
-
-        .role-line {
-            margin: 1.25rem 0 0;
-            color: var(--accent-dark);
-            font-size: clamp(0.92rem, 1.5vw, 1.2rem);
-            font-weight: 700;
-            letter-spacing: 0;
-            line-height: 1.25;
-        }
-
-        .resume-layout {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .side-menu,
-        .content-panel {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 1.25rem;
-            box-shadow: var(--shadow);
-            backdrop-filter: blur(14px);
-        }
-
-        .side-menu {
-            padding: 1.25rem;
-        }
-
-        .menu-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem;
-        }
-
-        .menu-label {
-            margin: 0 0 10px;
-            color: var(--muted);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .menu-section + .menu-section {
-            margin-top: 1.25rem;
-        }
-
-        .menu-button,
-        .project-button {
-            width: auto;
-            border: 1px solid transparent;
-            color: var(--text);
-            background: transparent;
-            border-radius: 0.875rem;
-            cursor: pointer;
-            font: inherit;
-            text-align: left;
-            transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-        }
-
-        .menu-button {
-            padding: 12px 14px;
-            font-weight: 700;
-        }
-
-        .project-button {
-            flex: 1 1 190px;
-            padding: 13px 14px;
-            margin-top: 0;
-            min-height: 84px;
-        }
-
-        .project-button strong {
-            display: block;
-            color: inherit;
-            font-size: 0.95rem;
-            line-height: 1.3;
-        }
-
-        .project-button span {
-            display: block;
-            margin-top: 4px;
-            color: var(--muted);
-            font-size: 0.84rem;
-            line-height: 1.4;
-        }
-
-        .menu-button:hover,
-        .project-button:hover,
-        .menu-button.active,
-        .project-button.active {
-            border-color: var(--active-border);
-            background: var(--active-background);
-            color: var(--accent);
-        }
-
-        .menu-button:hover,
-        .project-button:hover {
-            box-shadow: var(--hover-shadow);
-            transform: translateY(-1px);
-        }
-
-        .content-panel {
-            min-height: 620px;
-            padding: 1.5rem;
-        }
-
-        .main-view.hidden,
-        .project-detail.hidden {
-            display: none;
-        }
-
-        .cv-content-layout {
-            display: grid;
-            grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
-            gap: 1.5rem;
-            align-items: start;
-        }
-
-        .skills-aside {
-            position: sticky;
-            top: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .main-sections {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .panel {
-            overflow: hidden;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 1.25rem;
-            padding: 1.25rem;
-            box-shadow: var(--shadow);
-        }
-
-        .summary-panel {
-            padding: 1.4rem;
-            border-color: var(--summary-border);
-        }
-
-        .summary-title {
-            padding-bottom: 0.55rem;
-            margin-bottom: 1.1rem;
-            font-size: clamp(1.25rem, 2vw, 1.55rem);
-            font-weight: 800;
-            line-height: 1;
-            border-bottom: 2px solid var(--summary-heading-border);
-        }
-
-        .summary-text {
-            color: var(--muted);
-            font-size: clamp(0.95rem, 1.45vw, 1.12rem);
-            line-height: 1.58;
-        }
-
-        .contact-list,
-        .card-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
-        }
-
-        .card {
-            background: var(--panel-light);
-            border: 1px solid var(--card-border);
-            border-radius: 0.875rem;
-            padding: 0.75rem 1rem;
-            transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-        }
-
-        .card:hover {
-            border-color: var(--active-border);
-            box-shadow: var(--hover-shadow);
-            transform: translateY(-1px);
-        }
-
-        .skills-aside .card {
-            background: var(--skill-card-background);
-        }
-
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.18rem;
-            padding: 0.7rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .contact-item:first-child {
-            padding-top: 0;
-        }
-
-        .contact-item:last-child {
-            padding-bottom: 0;
-            border-bottom: 0;
-        }
-
-        .contact-label {
-            color: var(--accent-dark);
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        .contact-value {
-            color: var(--text);
-            font-size: 0.95rem;
-            font-weight: 500;
-            overflow-wrap: anywhere;
-        }
-
-        .skill-card {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-height: 54px;
-        }
-
-        button.skill-card {
-            width: 100%;
-            color: inherit;
-            font: inherit;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .certificate-card {
-            width: 100%;
-            padding: 0.9rem;
-            cursor: pointer;
-        }
-
-        .certificate-badge {
-            display: block;
-            width: 100%;
-            max-height: 150px;
-            object-fit: contain;
-        }
-
-        .skill-image {
-            max-width: 24px;
-            max-height: 24px;
-        }
-
-        .skill-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            flex: 0 0 24px;
-        }
-
-        .skill-icon svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .skill-name,
-        .certificate-title,
-        .experience-title,
-        .education-school {
-            color: var(--text);
-        }
-
-        .experience-company,
-        .date-range,
-        .education-field-of-study {
-            color: var(--muted);
-        }
-
-        .experience-company {
-            margin-bottom: 2px;
-        }
-
-        .date-range {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-bottom: 0;
-            font-size: 0.92rem;
-        }
-
-        .project-detail {
-            padding-top: 0;
-            border-top: 0;
-        }
-
-        .project-detail .project-description {
-            margin-top: 1.5rem;
-            padding: 1.25rem;
-            background: var(--panel-light);
-            border: 1px solid var(--border);
-            border-radius: 0.875rem;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .video-embed {
-            aspect-ratio: 16 / 9;
-            background: var(--video-background);
-            border: 1px dashed var(--video-border);
-            border-radius: 0.875rem;
-            overflow: hidden;
-            display: grid;
-            place-items: center;
-            min-height: 180px;
-        }
-
-        .video-embed iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-        }
-
-        .video-placeholder {
-            color: var(--muted);
-            padding: 18px;
-            text-align: center;
-            font-family: "Courier New", monospace;
-            font-size: 0.9rem;
-        }
-
-        ul {
-            margin: 12px 0 0;
-            padding-left: 22px;
-            color: var(--text);
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        li::marker {
-            color: var(--accent-2);
-        }
-
-        .export-pdf-button {
-            position: fixed;
-            right: 1rem;
-            bottom: 1rem;
-            z-index: 50;
-            padding: 0.8rem 1rem;
-            color: var(--control-color);
-            font: inherit;
-            font-weight: 700;
-            background: var(--control-background);
-            border: 0;
-            border-radius: 999px;
-            box-shadow: var(--control-shadow);
-            cursor: pointer;
-        }
-
-        .export-pdf-button:disabled {
-            opacity: 0.7;
-            cursor: wait;
-        }
-
-        .theme-toggle {
-            position: fixed;
-            right: 1rem;
-            bottom: 4.5rem;
-            z-index: 50;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px;
-            color: var(--text);
-            font: inherit;
-            font-weight: 800;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-        }
-
-        .theme-toggle-icon {
-            display: grid;
-            place-items: center;
-            width: 28px;
-            height: 28px;
-            color: var(--control-color);
-            background: var(--control-background);
-            border-radius: 50%;
-        }
-
-        .theme-toggle-icon svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .theme-toggle-label {
-            min-width: 44px;
-            padding-right: 6px;
-            text-align: left;
-        }
-
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            display: grid;
-            place-items: center;
-            padding: 1.5rem;
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(10px);
-        }
-
-        .modal-backdrop.hidden {
-            display: none;
-        }
-
-        .certificate-modal {
-            display: flex;
-            flex-direction: column;
-            width: min(1100px, calc(100vw - 3rem));
-            height: calc(100dvh - 3rem);
-            max-height: 980px;
-            overflow: hidden;
-            color: var(--text);
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 1.25rem;
-            box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .modal-title {
-            margin: 0;
-            color: var(--text);
-            font-family: var(--font-display);
-            font-size: 1rem;
-            font-weight: 700;
-        }
-
-        .modal-title-group {
-            display: flex;
-            min-width: 0;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-
-        .modal-link {
-            color: var(--accent);
-            font-size: 0.86rem;
-            font-weight: 600;
-            overflow-wrap: anywhere;
-        }
-
-        .modal-close {
-            display: grid;
-            place-items: center;
-            width: 36px;
-            height: 36px;
-            color: var(--text);
-            background: var(--panel-light);
-            border: 1px solid var(--border);
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .modal-close svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .certificate-image-wrap {
-            display: grid;
-            place-items: center;
-            flex: 1;
-            min-height: 0;
-            padding: 1rem;
-            overflow: auto;
-            background: #ffffff;
-        }
-
-        .certificate-image {
-            display: block;
-            width: 100%;
-            height: 100%;
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .embedded-page-frame {
-            width: 100%;
-            flex: 1;
-            min-height: 0;
-            border: 0;
-            background: #ffffff;
-        }
-
-        @media screen and (max-width: 820px) {
-            .page-shell {
-                padding: 1rem;
-            }
-
-            .hero {
-                padding-top: 1.25rem;
-            }
-
-            .resume-layout,
-            .cv-content-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-aside {
-                position: static;
-            }
-
-            .panel {
-                padding: 1.25rem;
-            }
-
-            .modal-backdrop {
-                padding: 0.75rem;
-            }
-
-            .certificate-modal {
-                width: calc(100vw - 1.5rem);
-                height: calc(100dvh - 1.5rem);
-            }
-        }
-
-        @media print {
-            body {
-                padding: 0;
-                background: #ffffff;
-                color: #111827;
-            }
-
-            .export-pdf-button {
-                display: none;
-            }
-
-            .theme-toggle {
-                display: none;
-            }
-        }
-    </style>
-</head>
-<body data-theme="day">
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to night mode" aria-pressed="true">
-        <span class="theme-toggle-icon" aria-hidden="true" data-theme-icon>
-            <svg viewBox="0 0 24 24" fill="none">
-                <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-        </span>
-        <span class="theme-toggle-label" data-theme-label>Night</span>
-    </button>
-    <button class="export-pdf-button" type="button" data-export-pdf>Export PDF</button>
-
-    <main class="page-shell">
-        <section class="hero" aria-label="Candidate name">
-            <h1>Josue Marroquin</h1>
-            <p class="role-line">Process Automation Engineer | Python Developer</p>
-        </section>
-
-        <div class="resume-layout">
-            <aside class="side-menu" aria-label="Resume menu">
-                <div class="menu-section">
-                    <p class="menu-label">Main</p>
-                    <div class="menu-group">
-                        <button class="menu-button active" type="button" data-view="resume">Resume</button>
-                    </div>
-                </div>
-
-                <div class="menu-section">
-                    <p class="menu-label">Projects</p>
-                    <div class="menu-group">
-                        <button class="project-button" type="button" data-project="automation">
-                            <strong>SMC Analytics</strong>
-                            <span>Process automation and deployment workflow.</span>
-                        </button>
-                        <button class="project-button" type="button" data-project="kairum">
-                            <strong>Kairum.net</strong>
-                            <span>Investment management platform.</span>
-                        </button>
-                        <button class="project-button" type="button" data-project="reporting">
-                            <strong>Reporting System</strong>
-                            <span>Dashboards and reports for operational data.</span>
-                        </button>
-                        <button class="project-button" type="button" data-project="kpi">
-                            <strong>KPI Management</strong>
-                            <span>Tools for tracking and maintaining KPIs.</span>
-                        </button>
-                    </div>
-                </div>
-            </aside>
-
-            <div class="content-panel">
-                <div class="main-view" id="resume-view">
-                    <div class="cv-content-layout">
-            <aside class="skills-aside">
-                <section class="panel">
-                    <h2>Contact</h2>
-                    <div class="contact-list">
-                        <div class="contact-item">
-                            <span class="contact-label">Email</span>
-                            <span class="contact-value">josuemarroquin01@gmail.com</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Phone</span>
-                            <span class="contact-value">+502 5930 4156</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Location</span>
-                            <span class="contact-value">Guatemala</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">LinkedIn</span>
-                            <span class="contact-value">
-                                <a href="https://www.linkedin.com/in/josue-marroquin-gt/">linkedin.com/in/josue-marroquin-gt</a>
-                            </span>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="panel">
-                    <h2>Skills</h2>
-                    <div class="card-list">
-                        <article class="card skill-card">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="pageTitle">Josue Marroquin | Automation & Software Engineer</title>
+<meta name="description" content="Josue Marroquin — automation and software professional in Guatemala. Explore projects, enterprise automation experience, and technical skills.">
+<meta name="theme-color" content="#0b1923">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+</head><body data-theme="night">
+<a href="#main" class="skip-link" data-i18n="skipContent">Skip to content</a>
+<div class="ambient-background" aria-hidden="true"></div>
+<header class="site-header"><a class="wordmark" href="#about" aria-label="Josue Marroquin home">jm<span>.</span></a>
+<nav class="floating-nav" aria-label="Main navigation" data-i18n-aria-label="navigation"><a class="active" href="#about" data-i18n="aboutNav">About</a><a href="#projects" data-i18n="projectsNav">Projects</a><a href="#experience" data-i18n="experienceNav">Experience</a><a href="#stack" data-i18n="stackNav">Stack</a><a href="#education" data-i18n="education">Education</a></nav>
+<div class="header-controls"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to day mode" aria-pressed="false"><span data-theme-icon aria-hidden="true">☼</span></button><button class="language-toggle" type="button" data-language-toggle aria-label="Cambiar a español" lang="es" aria-pressed="false"><span data-language-label>ES</span></button></div></header>
+<main class="page-shell" id="main">
+<section class="hero" id="about" aria-labelledby="hero-name"><div class="identity-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="monogram">JM<span>.</span></div><span class="art-caption">BUILD / CONNECT / AUTOMATE</span><span class="orbit-point"></span></div>
+<div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span><span data-i18n="heroEyebrow">AUTOMATION · SOFTWARE · BUSINESS</span></p><h1 id="hero-name">Josue <br>Marroquin<span>.</span></h1><p class="role-line" data-i18n="heroRole">Process Automation Engineer<br>Forward Deployed Engineer & Business Consultant</p><p class="hero-intro" data-i18n="heroIntro">I turn complex business processes into software that works. From discovery and integrations to automation in production, I connect business needs with practical engineering.</p><div class="hero-actions"><a class="button button-primary" href="#projects"><span data-i18n="viewWork">Explore my work</span><span aria-hidden="true">↘</span></a><a class="button button-secondary" href="https://www.linkedin.com/in/josue-marroquin-gt/" target="_blank" rel="noopener noreferrer"><span data-i18n="getInTouch">Get in touch</span><span aria-hidden="true">↗</span></a></div></div>
+</section>
+<div class="impact-strip" aria-label="Career highlights" data-i18n-aria-label="careerHighlights"><div><strong>9<span>+</span></strong><span data-i18n="yearsExperience">Years of experience</span></div><div><strong>48</strong><span data-i18n="automationsDelivered">Business process automations at Xerox</span></div><div><strong>80<span>%</span></strong><span data-i18n="cycleReduction">Cycle time reduction at Xerox</span></div><a href="#projects" class="scroll-cue"><span data-i18n="selectedWork">SELECTED WORK</span><span aria-hidden="true">↓</span></a></div>
+<div class="portfolio-layout"><aside class="profile-sidebar"><section class="panel contact-panel" id="contact">
+ <div class="eyebrow" data-i18n="connect">LET’S CONNECT</div><h2 data-i18n="contact">Contact</h2>
+ <p class="location"><span class="status-dot"></span> Guatemala <span class="timezone">UTC−6</span></p>
+ <a class="contact-link" href="https://www.linkedin.com/in/josue-marroquin-gt/" target="_blank" rel="noopener noreferrer"><span class="social-mark">in</span><span>LinkedIn<small data-i18n="professionalProfile">Professional profile</small></span><span aria-hidden="true">↗</span></a>
+ <a class="contact-link" href="https://github.com/josue-marroquin-gt/" target="_blank" rel="noopener noreferrer"><span class="social-mark github-mark">&lt;/&gt;</span><span>GitHub<small data-i18n="codeProjects">Code & projects</small></span><span aria-hidden="true">↗</span></a>
+ <button type="button" class="button button-primary cv-button" data-export-pdf><span data-i18n="saveCv">Save CV as PDF</span><span aria-hidden="true">↓</span></button>
+ <div class="language-note"><span data-i18n="languagesLabel">LANGUAGES</span><p data-i18n="languageSummary">Spanish · Native<br>English · C1</p></div>
+</section><section class="panel" id="stack">
+    <h2 data-i18n="skills">Tech stack and skills</h2>
+    <div class="skill-group">
+        <h3 data-i18n="aiDevelopmentCategory">AI development</h3>
+        <ul class="skill-list">
+            <li class="skill-card"><span class="skill-icon ai-tool-icon claude-icon" aria-hidden="true">✳</span><span class="skill-name">Claude Code</span></li>
+            <li class="skill-card"><span class="skill-icon ai-tool-icon codex-icon" aria-hidden="true">>_</span><span class="skill-name">Codex</span></li>
+            <li class="skill-card"><span class="skill-icon ai-tool-icon opencode-icon" aria-hidden="true">&lt;/&gt;</span><span class="skill-name">OpenCode</span></li>
+            <li class="skill-card"><span class="skill-name" data-i18n="promptEngineeringSkill">Prompt Engineering</span></li>
+            <li class="skill-card"><span class="skill-name" data-i18n="aiDevelopmentSkill">AI Assisted Development</span></li>
+        </ul>
+    </div>
+    <div class="skill-group">
+        <h3 data-i18n="automationCategory">Automation & productivity</h3>
+        <ul class="skill-list">
+            <li class="skill-card"><span class="skill-icon ai-tool-icon claude-icon" aria-hidden="true">✳</span><span class="skill-name">Claude Cowork</span></li>
+            <li class="skill-card">
+                            <span class="skill-icon uipath-icon" aria-hidden="true">Ui</span>
+                            <span class="skill-name">UiPath</span>
+                        </li>
+            <li class="skill-card"><span class="skill-name" data-i18n="agenticAutomationSkill">Agentic Automation</span></li>
+        </ul>
+    </div>
+    <div class="skill-group">
+        <h3 data-i18n="languagesCategory">Programming languages</h3>
+        <ul class="skill-list">
+            <li class="skill-card">
                             <img src="https://res.cloudinary.com/proxify-io/image/upload/v1/app/images/skills/G8pAcgfjB04Q3ziorQhqQPX98Mh5l6QuP3s3nPhI.png" alt="Python" class="skill-image">
                             <span class="skill-name">Python</span>
-                        </article>
-
-                        <article class="card skill-card">
-                            <img src="https://res.cloudinary.com/proxify-io/image/upload/v1/app/images/skills/y3baltIGy2KrYarePLwqKh0xA2856ah98vsG2Jlp.png" alt="UiPath" class="skill-image">
-                            <span class="skill-name">UiPath</span>
-                        </article>
-
-                        <article class="card skill-card">
+                        </li>
+            <li class="skill-card">
                             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-image">
                             <span class="skill-name">JavaScript</span>
-                        </article>
-
-                        <article class="card skill-card">
+                        </li>
+            <li class="skill-card">
                             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="PHP" class="skill-image">
                             <span class="skill-name">PHP</span>
-                        </article>
-
-                        <article class="card skill-card">
+                        </li>
+        </ul>
+    </div>
+    <div class="skill-group">
+        <h3 data-i18n="frameworksCategory">Frameworks</h3>
+        <ul class="skill-list">
+            <li class="skill-card">
                             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="Laravel" class="skill-image">
                             <span class="skill-name">Laravel</span>
-                        </article>
-
-                        <article class="card skill-card">
+                        </li>
+            <li class="skill-card">
                             <img src="https://res.cloudinary.com/proxify-io/image/upload/v1/app/images/skills/BTevMmWFTitjxCRGK91xINfTYd7gA4vnTCLkY1q2.png" alt=".NET" class="skill-image">
                             <span class="skill-name">.NET</span>
-                        </article>
-
-                        <article class="card skill-card">
-                            <img src="https://res.cloudinary.com/proxify-io/image/upload/v1/app/images/skills/AuVlluAchoR4KvfdIaMXd2EXo2hjMKVeDVqfOp27.png" alt="Git" class="skill-image">
-                            <span class="skill-name">Git</span>
-                        </article>
-
-                        <article class="card skill-card">
+                        </li>
+        </ul>
+    </div>
+    <div class="skill-group">
+        <h3 data-i18n="databasesCategory">Databases & querying</h3>
+        <ul class="skill-list">
+            <li class="skill-card">
                             <span class="skill-icon" role="img" aria-label="SQL">
                                 <svg viewBox="0 0 48 48" aria-hidden="true">
                                     <ellipse cx="24" cy="10" rx="15" ry="6" fill="#2563eb"></ellipse>
@@ -857,14 +91,17 @@
                                 </svg>
                             </span>
                             <span class="skill-name">SQL</span>
-                        </article>
-
-                        <article class="card skill-card">
+                        </li>
+            <li class="skill-card">
                             <img src="https://res.cloudinary.com/proxify-io/image/upload/v1/app/images/skills/j9CDUe6e2gIPpjdgxt4HDD3ujBLFPPdb4HeHEabS.png" alt="PostgreSQL" class="skill-image">
                             <span class="skill-name">PostgreSQL</span>
-                        </article>
-
-                        <article class="card skill-card">
+                        </li>
+        </ul>
+    </div>
+    <div class="skill-group">
+        <h3 data-i18n="cloudCategory">Cloud & serverless</h3>
+        <ul class="skill-list">
+            <li class="skill-card">
                             <span class="skill-icon" role="img" aria-label="AWS">
                                 <svg viewBox="0 0 64 48" aria-hidden="true">
                                     <text x="2" y="27" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">AWS</text>
@@ -873,130 +110,28 @@
                                 </svg>
                             </span>
                             <span class="skill-name">AWS</span>
-                        </article>
-
-                        <article class="card skill-card">
+                        </li>
+            <li class="skill-card">
                             <img src="https://res.cloudinary.com/proxify-io/image/upload/v1/app/images/skills/mBA6kcYamusvJUHyfscMLUDEfCSMrsIN2mkqOCLu.svg" alt="AWS Lambda" class="skill-image">
                             <span class="skill-name">AWS Lambda</span>
-                        </article>
-
-                    </div>
-                </section>
-
-                <section class="panel">
-                    <h2>Certificates</h2>
-                    <div class="card-list">
-                        <button class="card certificate-card" type="button" data-open-certificate aria-label="Open EF SET Certificate">
-                            <img class="certificate-badge" src="EFSETBadge.png" alt="EF SET Certificate">
-                        </button>
-
-                        <button class="card certificate-card" type="button" data-open-skillsoft aria-label="Open Skillsoft badges">
-                            <img class="certificate-badge" src="Skillsoft_badges.png" alt="Skillsoft badges">
-                        </button>
-
-                        <article class="card">
-                            <h3 class="certificate-title">UiPath Agentic Automation</h3>
-                        </article>
-
-                        <article class="card">
-                            <h3 class="certificate-title">Amazon Textract (Intelligent Document Processing)</h3>
-                        </article>
-
-                        <article class="card">
-                            <h3 class="certificate-title">AWS Lambda Functions (Serverless Architecture)</h3>
-                        </article>
-
-                        <article class="card">
-                            <h3 class="certificate-title">Associate Data Science in Python</h3>
-                        </article>
-
-                        <article class="card">
-                            <h3 class="certificate-title">Responsible AI Data Governance</h3>
-                        </article>
-                    </div>
-                </section>
-            </aside>
-
-            <div class="main-sections">
-                <section class="panel summary-panel">
-                    <h2 class="summary-title">Profile</h2>
-                    <p class="summary-text">
-                        8+ years of experience designing, developing, and deploying automation solutions to optimize
-                        operational workflows and ensure efficiency, quality, and compliance. Proven capability in
-                        <strong>process analysis, opportunity identification and end-to-end software lifecycle
-                        implementation.</strong>
-                    </p>
-                    <p class="summary-text">
-                        Hands-on experience with <strong>Python Development.</strong> Strong background in
-                        <strong>testing, deployment to production environments, incident resolution, and
-                        post-deployment support.</strong>
-                    </p>
-                    <p class="summary-text">
-                        Skilled in <strong>API integrations, database connectivity (SQL/PostgreSQL), and enterprise
-                        system automation</strong>, ensuring secure and scalable implementations aligned with governance
-                        standards.
-                    </p>
-                    <p class="summary-text">
-                        Use of Git for robust version control within Agile (Scrum) development environments.
-                    </p>
-                    <p class="summary-text">
-                        Focused on building maintainable, well-documented software, processes and workflows that reduce
-                        manual workload and drive continuous process improvement.
-                    </p>
-                </section>
-
-                <section class="panel">
-                    <h2>Work Experience</h2>
-                    <div class="card-list">
-                        <article class="card">
-                            <h3 class="experience-title">RPA Developer / Solution Architect / Automation Engineer</h3>
-                            <p class="experience-company">Xerox</p>
-                            <p class="date-range">
-                                <span>Jan. 2022</span>
-                                <span>-</span>
-                                <span>Present</span>
-                            </p>
-                            <p><strong>Key responsibilities:</strong></p>
-                            <ul>
-                                <li>Collaborate with clients and stakeholders to gather business requirements, analyze process needs, and define clear acceptance criteria for automation and software solutions.</li>
-                                <li>Perform technical assessments to evaluate process feasibility, system dependencies, risks, exception scenarios, and automation complexity.</li>
-                                <li>Design Proofs of Concept, process flows, technical specifications, and solution documentation to validate and support project development.</li>
-                                <li>Develop automation workflows, libraries, frameworks and software components using spec-driven development practices, ensuring maintainability, scalability, logging, validation, and error handling.</li>
-                                <li>Support User Acceptance Testing by validating business scenarios, documenting defects, applying fixes, and confirming solution readiness for production.</li>
-                                <li>Manage and supervise process implementation and post-deployment support, including production monitoring, incident resolution, optimization, and continuous improvement.</li>
-                                <li>Participate in Agile/SCRUM ceremonies including daily stand-ups, sprint planning, iterations, backlog refinement, release coordination, Agile Release Train activities, and PI Planning.</li>
-                            </ul>
-                        </article>
-
-                        <article class="card">
-                            <h3 class="experience-title">Web &amp; RPA Developer</h3>
-                            <p class="experience-company">Allied Global</p>
-                            <p class="date-range">
-                                <span>Jun. 2017</span>
-                                <span>-</span>
-                                <span>Dec. 2021</span>
-                            </p>
-                            <p><strong>Key responsibilities:</strong></p>
-                            <ul>
-                                <li>Attend to business requirements gathering calls.</li>
-                                <li>Analyze process requirements and documentation.</li>
-                                <li>ETL/ELT design, development and deployment.</li>
-                                <li>Create technical documentation.</li>
-                                <li>Analyze existing web solutions and plan for maintenance.</li>
-                                <li>Development planning (SCRUM).</li>
-                                <li>Code reviews.</li>
-                                <li>Post-deployment support.</li>
-                            </ul>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="panel">
-                    <h2>Education</h2>
+                        </li>
+        </ul>
+    </div>
+    <div class="skill-group">
+        <h3 data-i18n="versionControlCategory">Version control</h3>
+        <ul class="skill-list">
+            <li class="skill-card">
+                            <img src="https://res.cloudinary.com/proxify-io/image/upload/v1/app/images/skills/AuVlluAchoR4KvfdIaMXd2EXo2hjMKVeDVqfOp27.png" alt="Git" class="skill-image">
+                            <span class="skill-name">Git</span>
+                        </li>
+        </ul>
+    </div>
+</section><section class="panel" id="education">
+                    <h2 data-i18n="education">Education</h2>
                     <div class="card-list">
                         <article class="card">
                             <h3 class="education-school">Universidad Galileo (IDEA)</h3>
-                            <p class="education-field-of-study">Technical Degree in Software Development</p>
+                            <p class="education-field-of-study" data-i18n="technicalDegree">Technical Degree in Software Development</p>
                             <p class="date-range">
                                 <span>2017</span>
                                 <span>-</span>
@@ -1006,7 +141,7 @@
 
                         <article class="card">
                             <h3 class="education-school">Universidad Galileo</h3>
-                            <p class="education-field-of-study">Software Engineering</p>
+                            <p class="education-field-of-study" data-i18n="engineeringDegree">Software Engineering</p>
                             <p class="date-range">
                                 <span>2019</span>
                                 <span>-</span>
@@ -1016,7 +151,7 @@
 
                         <article class="card">
                             <h3 class="education-school">Universidad de San Carlos de Guatemala</h3>
-                            <p class="education-field-of-study">Bachelor in Business Administration</p>
+                            <p class="education-field-of-study" data-i18n="businessDegree">Bachelor's degree in business administration</p>
                             <p class="date-range">
                                 <span>2011</span>
                                 <span>-</span>
@@ -1024,338 +159,330 @@
                             </p>
                         </article>
                     </div>
-                </section>
-                    </div>
-                </div>
-                </div>
+                </section><section class="panel" id="certificates">
+                    <h2 data-i18n="certificates">Certificates</h2>
+                    <div class="card-list">
+                        <button class="card certificate-card" type="button" data-open-certificate aria-label="Open EF SET Certificate" data-i18n-aria-label="openCertificate">
+                            <img class="certificate-badge" src="EFSETBadge.png" alt="EF SET Certificate" data-i18n-alt="efsetCertificate">
+                        </button>
 
-                <div class="main-view" id="projects-view">
-                    <section class="project-detail" id="project-automation">
-                        <h2>Smart Money Concepts Analytics</h2>
-                        <div class="video-grid">
-                            <div class="video-embed">
-                                <!-- Paste the YouTube embed code for this project here. Example:
-                                <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="RPA Automation video" allowfullscreen></iframe>
-                                -->
-                                <p class="video-placeholder">Paste your YouTube iframe here</p>
+                        <button class="card certificate-card" type="button" data-open-skillsoft aria-label="Open Skillsoft badges" data-i18n-aria-label="openBadges">
+                            <img class="certificate-badge" src="Skillsoft_badges.png" alt="Skillsoft badges" data-i18n-alt="badgeAlt">
+                        </button>
+
+                        <article class="card">
+                            <h3 class="certificate-title" data-i18n="agenticCertificate">UiPath Agentic Automation</h3>
+                        </article>
+
+                        <article class="card">
+                            <h3 class="certificate-title" data-i18n="textractCertificate">Amazon Textract (Intelligent Document Processing)</h3>
+                        </article>
+
+                        <article class="card">
+                            <h3 class="certificate-title" data-i18n="lambdaCertificate">AWS Lambda Functions (Serverless Architecture)</h3>
+                        </article>
+
+                        <article class="card">
+                            <h3 class="certificate-title" data-i18n="pythonCertificate">Associate Data Science in Python</h3>
+                        </article>
+
+                        <article class="card">
+                            <h3 class="certificate-title" data-i18n="governanceCertificate">Responsible AI Data Governance</h3>
+                        </article>
+                    </div>
+                </section></aside><div class="main-sections" id="resume-view">
+<section id="projects" class="projects-section"><div class="section-heading"><div><p class="eyebrow" data-i18n="workEyebrow">FROM REQUIREMENTS TO REAL SOLUTIONS</p><h2 data-i18n="portfolio">Selected Projects</h2></div><span class="section-number">01 /</span></div><div class="project-filters" role="group" aria-label="Filter projects" data-i18n-aria-label="filterProjects"><button type="button" class="filter-button active" data-filter="all" aria-pressed="true" data-i18n="allProjects">All work</button><button type="button" class="filter-button" data-filter="automation" aria-pressed="false" data-i18n="automationFilter">Automation</button><button type="button" class="filter-button" data-filter="web" aria-pressed="false" data-i18n="webFilter">Web applications</button><button type="button" class="filter-button" data-filter="data" aria-pressed="false" data-i18n="dataFilter">Data & analytics</button></div><p class="sr-only" id="filter-status" role="status"></p><div class="project-grid"><article class="project-card" data-category="web automation"><button class="project-preview" type="button" data-project="wildbox" aria-label="Explore Wild Box" data-i18n-aria-label="explorewildbox"><img src="wild-box-1.jpg" alt="Wild Box application preview" width="800" height="450" loading="lazy"><span class="preview-open" aria-hidden="true">↗</span><span class="project-status" data-i18n="prototype">Prototype</span></button><div class="project-card-body"><div class="project-type"><span data-i18n="webApps">webApps</span><span>01</span></div><h3><button type="button" data-project="wildbox">Wild Box<span aria-hidden="true">↗</span></button></h3><p data-i18n="wildCard">Gym management and a public website, brought together in an interactive prototype.</p><div class="tags"><span data-i18n="businessAnalysisTag">Business analysis</span><span data-i18n="webAppTag">Web app</span><span data-i18n="aiAgentsTag">AI agents</span></div><button class="text-button" type="button" data-project="wildbox"><span data-i18n="exploreProject">Explore project</span><span aria-hidden="true">→</span></button></div></article><article class="project-card" data-category="data automation"><button class="project-preview" type="button" data-project="automation" aria-label="Explore SMC Analytics" data-i18n-aria-label="exploreautomation"><img src="smart-money-concepts-1.jpg" alt="SMC Analytics application preview" width="800" height="450" loading="lazy"><span class="preview-open" aria-hidden="true">↗</span><span class="project-status" data-i18n="toolkit">Toolkit</span></button><div class="project-card-body"><div class="project-type"><span data-i18n="dataAnalytics">dataAnalytics</span><span>02</span></div><h3><button type="button" data-project="automation">SMC Analytics<span aria-hidden="true">↗</span></button></h3><p data-i18n="smcCard">A shared Python engine that turns market data into structured analysis and annotated charts.</p><div class="tags"><span>Python</span><span data-i18n="dataPipelinesTag">Data pipelines</span><span>MySQL</span></div><button class="text-button" type="button" data-project="automation"><span data-i18n="exploreProject">Explore project</span><span aria-hidden="true">→</span></button></div></article><article class="project-card" data-category="web data"><button class="project-preview" type="button" data-project="lighthouse" aria-label="Explore Light House" data-i18n-aria-label="explorelighthouse"><img src="light-house-1.jpg" alt="Light House application preview" width="800" height="450" loading="lazy"><span class="preview-open" aria-hidden="true">↗</span><span class="project-status" data-i18n="demo">Demo</span></button><div class="project-card-body"><div class="project-type"><span data-i18n="liveMonitoring">liveMonitoring</span><span>03</span></div><h3><button type="button" data-project="lighthouse">Light House<span aria-hidden="true">↗</span></button></h3><p data-i18n="lightCard">A live market grid with configurable symbols, timeframes, and persistent monitoring settings.</p><div class="tags"><span>Node.js</span><span>JavaScript</span><span data-i18n="liveDataTag">Live data</span></div><button class="text-button" type="button" data-project="lighthouse"><span data-i18n="exploreProject">Explore project</span><span aria-hidden="true">→</span></button></div></article></div><div class="upcoming-project"><span class="upcoming-icon" aria-hidden="true">⌁</span><div><span class="eyebrow" data-i18n="inDevelopment">IN DEVELOPMENT</span><h3 data-i18n="kpi">KPI Management</h3><p data-i18n="kpiSummary">Tools for tracking and maintaining KPIs.</p></div><button class="text-button" type="button" data-project="kpi"><span data-i18n="viewDetails">View details</span><span aria-hidden="true">↗</span></button></div></section>
+<section class="panel summary-panel" id="profile">
+                    <div class="section-heading"><h2 data-i18n="profile">Profile</h2><span class="section-number">02 /</span></div>
+                    <p class="summary-text" data-i18n="profileSummary">
+                        Senior automation and software professional with 9+ years of experience delivering solutions from discovery through
+                        deployment across diverse industries, business domains, and enterprise environments.
+                        Experienced in requirements gathering, systems integration, production monitoring, incident management,
+                        and cross-functional delivery, with demonstrated success in leading complex technology initiatives and driving
+                        measurable operational improvements. C1 English proficiency and a business administration background that
+                        support clear stakeholder communication and outcome-focused solution design.
+                    </p>
+                    <p class="summary-text" data-i18n="integrationSummary">
+                        Skilled in API integrations, database connectivity and enterprise
+                        system automation, ensuring secure and scalable implementations aligned with governance
+                        standards.
+                    </p>
+                    <p class="summary-text" data-i18n="gitSummary">
+                        Use of Git for robust version control within Agile (Scrum) development environments.
+                    </p>
+                    <p class="summary-text" data-i18n="improvementSummary">
+                        Focused on building maintainable, well-documented software, processes and workflows that reduce
+                        manual workload and drive continuous process improvement.
+                    </p>
+                </section><section class="experience-section" id="experience">
+                    <div class="section-heading"><h2 data-i18n="experience">Work Experience</h2><span class="section-number">03 /</span></div>
+                    <div class="card-list">
+                        <details class="experience-card" open><summary><span class="company-mark company-0" aria-hidden="true">X</span><span class="experience-heading"><p class="experience-company">Xerox</p><h3 class="experience-title" data-i18n="xeroxRole">RPA Developer / Solution Architect / Forward Deployed Engineer / Business Consultant</h3></span><span class="experience-date"><p class="date-range">
+                                <span data-i18n="january2022">Jan. 2022</span>
+                                <span>-</span>
+                                <span data-i18n="november2026">Nov. 2026</span>
+                            </p></span><span class="disclosure" aria-hidden="true">+</span></summary><div class="experience-body"><p><strong data-i18n="responsibilities">Key responsibilities:</strong></p>
+                            <ul>
+                                <li data-i18n="xeroxDiscovery">Led 28 automation opportunities from discovery to delivery, achieving a 100% implementation rate by translating
+stakeholder requirements into feasibility assessments, solution dependencies, risk analyses, exception scenarios, and
+acceptance criteria.</li>
+                                <li data-i18n="xeroxDevelopment">Developed and deployed 48 business process automations using UiPath and Python, integrating with enterprise systems,
+APIs, and databases to streamline workflows, reduce manual effort, and enhance operational efficiency.</li>
+                                <li data-i18n="xeroxReliability">Implemented structured logging, input validation, exception handling, monitoring, and root-cause analysis to ensure high reliability and maintainability of automation solutions.</li>
+                                <li data-i18n="xeroxEfficiency">Reduced cycle times by 80% saving approximately 100 hours per month across 48 business processes through
+maintainable UiPath and Python automations, reusable libraries, frameworks, and software components.</li>
+                                <li data-i18n="xeroxValidation">Shortened solution validation cycles by 40% by developing proofs of concept, process flows, technical specifications, and
+solution-design documentation that aligned business and engineering stakeholders before implementation.</li>
+                                <li data-i18n="xeroxIncidents">Achieved 98% successful run rate and reduced production incidents by 85% through structured logging, input validation,
+exception handling, monitoring, root-cause analysis, and continuous optimization.</li>
+                                <li data-i18n="xeroxUat">Increased first-cycle UAT pass rate to 90% and accelerated release readiness by 80% by validating business scenarios,
+documenting defects, coordinating remediation and verifying acceptance criteria before deployment.</li>
+                                <li data-i18n="xeroxReleases">Coordinated 32 production releases and database migrations, overseeing implementation, backups, backlog refinement, release coordination, Agile Release Train activities, and PI Planning.</li>
+                            </ul>
+                        <div class="tags"><span>UiPath</span><span>Python</span><span>APIs</span><span>SQL</span><span>Agile</span></div></div></details>
+
+                        <details class="experience-card" ><summary><span class="company-mark company-1" aria-hidden="true">AG</span><span class="experience-heading"><p class="experience-company">Allied Global</p><h3 class="experience-title" data-i18n="alliedRole">Web &amp; RPA Developer</h3></span><span class="experience-date"><p class="date-range">
+                                <span data-i18n="june2017">Jun. 2017</span>
+                                <span>-</span>
+                                <span data-i18n="december2021">Dec. 2021</span>
+                            </p></span><span class="disclosure" aria-hidden="true">+</span></summary><div class="experience-body"><p><strong data-i18n="responsibilities">Key responsibilities:</strong></p>
+                            <ul>
+                                <li data-i18n="alliedDelivery">Delivered 26 web, RPA, reporting, and data-integration solutions that reduced manual effort and reporting times by 75%
+through requirements analysis, technical design, development, testing, and production deployment.</li>
+                                <li data-i18n="alliedData">Improved data availability and quality across eight workflows by designing and deploying ETL/ELT pipelines and database
+integrations.</li>
+                                <li data-i18n="alliedMaintenance">Reduced maintenance turnaround times by 50% across four web applications through code analysis, remediation planning,
+code reviews, documentation, Scrum delivery, deployment, and post-production support.</li>
+                            </ul>
+                        <div class="tags"><span>Web</span><span>RPA</span><span>ETL/ELT</span><span>Databases</span></div></div></details>
+                    </div>
+                </section>
+<section class="closing-card"><p class="eyebrow" data-i18n="nextStep">HAVE A PROCESS TO IMPROVE?</p><h2 data-i18n="closingTitle">Let’s make it work better.</h2><p data-i18n="closingCopy">Automation, integrations, and software built around real business needs.</p><a class="text-button" href="https://www.linkedin.com/in/josue-marroquin-gt/" target="_blank" rel="noopener noreferrer"><span data-i18n="connectLinkedIn">Connect on LinkedIn</span><span aria-hidden="true">↗</span></a></section>
+</div></div></main><footer class="site-footer"><a class="wordmark" href="#about">jm<span>.</span></a><p>© <span id="copyright-year">2026</span> Josue Marroquin</p><a href="#about"><span data-i18n="backToTop">Back to top</span> ↑</a></footer>
+<dialog class="overlay project-overlay" id="project-dialog" aria-labelledby="project-dialog-title"><div class="project-modal"><header class="modal-header"><span class="eyebrow" id="project-dialog-title" data-i18n="projectCaseStudy">PROJECT CASE STUDY</span><button class="modal-close" type="button" data-close-project aria-label="Close project" data-i18n-aria-label="closeProject">✕</button></header><div class="project-modal-content"><section class="project-detail" hidden id="project-wildbox">
+                        <h2>Wild Box</h2>
+                        <p><a href="https://github.com/josue-marroquin/wild_box.git" target="_blank" rel="noopener noreferrer" data-i18n="wildBoxRepository">View repository on GitHub</a></p>
+                        <div class="project-carousel" data-image-carousel role="region" aria-label="Wild Box demo video and screenshots" aria-roledescription="carousel" data-i18n-aria-label="wildBoxScreenshotsRegion" data-i18n-aria-roledescription="carouselRole">
+                            <div class="padding-topLeft">
+                                <p><strong data-i18n="wildBoxDemoLabel">Website (Demo)</strong></p>
+                                <p data-i18n="wildBoxDemoDescription">This presentation shows the Wild Box website demo as presented to the client, including the public landing page and administrative dashboard. All displayed data is fictional.</p>
+                                <p class="carousel-status" data-carousel-status role="status" data-i18n="wildBoxScreenshotsPending">Demo screenshots are currently unavailable.</p>
+                            </div>
+                            <figure class="carousel-slide project-demo">
+                                <video controls playsinline muted preload="metadata" width="1280" height="800" poster="wild-box-1.jpg" aria-label="Wild Box website demo walkthrough" data-i18n-aria-label="wildBoxDemoVideoLabel">
+                                    <source src="wild-box-demo.mp4" type="video/mp4">
+                                    <p data-i18n="wildBoxDemoVideoFallback">Your browser cannot play this video. Use the download link below to watch the demo.</p>
+                                </video>
+                                <figcaption>
+                                    <span data-i18n="wildBoxDemoCaption">Demo walkthrough · 51 seconds · No audio</span>
+                                    <a href="wild-box-demo.mp4" download="Wild-Box-Demo.mp4" data-i18n="wildBoxDemoDownload">Download demo video</a>
+                                </figcaption>
+                            </figure>
+                            <figure class="carousel-slide">
+                                <img src="wild-box-1.jpg" alt="Wild Box demo landing page" data-i18n-alt="wildBoxScreenshot1">
+                            </figure>
+                            <figure class="carousel-slide">
+                                <img src="wild-box-2.jpg" alt="Wild Box demo administrative dashboard" data-i18n-alt="wildBoxScreenshot2">
+                            </figure>
+                            <figure class="carousel-slide">
+                                <img src="wild-box-3.jpg" alt="Wild Box demo member directory" data-i18n-alt="wildBoxScreenshot3">
+                            </figure>
+                            <div class="carousel-controls" data-carousel-controls hidden>
+                                <button class="carousel-arrow" type="button" data-carousel-previous aria-label="Previous video or screenshot" data-i18n-aria-label="previousMedia">&larr;</button>
+                                <div class="carousel-indicators" data-carousel-indicators></div>
+                                <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next video or screenshot" data-i18n-aria-label="nextMedia">&rarr;</button>
                             </div>
                         </div>
                         <div class="project-description">
-                            <h3>Project Description</h3>
-                            <p>This project involved developing a comprehensive analytics solution for Smart Money Concepts, enabling data-driven decision-making and improving operational efficiency.</p>
-                            <p>Key features included:</p>
+                            <h3 data-i18n="businessRequirements">Business Requirements</h3>
+                            <p data-i18n="wildBoxRequirements">Wild Box requires a digital solution that centralizes gym management and delivers an experience aligned with its brand identity and premium positioning. The proposed application will support administrative and front desk staff by organizing members, memberships, attendance, classes, and payment records, providing clear information for daily operations.</p>
+                            <p data-i18n="wildBoxScope">The solution also includes a public landing page for existing and prospective customers to explore the gym, membership plans, and activities. A navigable mockup with fictional data is currently available to validate the concept; functional development will depend on purchase confirmation and agreement on the project scope.</p>
+                            <p><strong data-i18n="wildBoxMainRequirements">Project Main Requirements:</strong></p>
                             <ul>
-                                <li>Understanding of business requirements and data needs</li>
-                                <li>Data Science used to analyze and interpret complex datasets</li>
-                                <li>Automated data collection and processing from multiple sources</li>
-                                <li>Integration of multiple data sources for unified analytics</li>
-                                <li>Real-time data visualization</li>
-                                <li>Customizable reporting dashboards</li>
-                                <li>Automated data processing pipelines</li>
+                                <li><strong data-i18n="wildBoxMembers">Members:</strong> <span data-i18n="wildBoxMembersDetail">View and manage member information.</span></li>
+                                <li><strong data-i18n="wildBoxMemberships">Memberships:</strong> <span data-i18n="wildBoxMembershipsDetail">Manage plans, validity periods, and renewals, including Esencial, Full Box, Hirox, and CrossFit.</span></li>
+                                <li><strong data-i18n="wildBoxAttendance">Attendance:</strong> <span data-i18n="wildBoxAttendanceDetail">Record and review gym check-ins.</span></li>
+                                <li><strong data-i18n="wildBoxClasses">Classes:</strong> <span data-i18n="wildBoxClassesDetail">Organize schedules and display availability; booking requirements remain to be confirmed.</span></li>
+                                <li><strong data-i18n="wildBoxPayments">Payments:</strong> <span data-i18n="wildBoxPaymentsDetail">Record payments and review outstanding balances and payment history; online payments and invoicing require additional scope.</span></li>
+                                <li><strong data-i18n="wildBoxDashboard">Administrative dashboard:</strong> <span data-i18n="wildBoxDashboardDetail">Display active memberships, upcoming expirations, attendance, and recorded revenue.</span></li>
+                                <li><strong data-i18n="wildBoxLanding">Landing page:</strong> <span data-i18n="wildBoxLandingDetail">Present benefits, plans, pricing, classes, FAQs, and approved contact information.</span></li>
+                                <li><strong data-i18n="wildBoxAccess">User experience and access:</strong> <span data-i18n="wildBoxAccessDetail">Provide a Spanish-language interface that adapts to mobile and desktop, reflects the Wild Box brand, and restricts access according to staff responsibilities.</span></li>
                             </ul>
                         </div>
-                    </section>
-
-                    <section class="project-detail hidden" id="project-kairum">
-                        <h2>Kairum.net</h2>
-                        <div class="video-grid">
-                            <div class="video-embed">
-                                <!-- Paste the YouTube embed code for this project here. Example:
-                                <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Kairum.net video" allowfullscreen></iframe>
-                                -->
-                                <p class="video-placeholder">Paste your YouTube iframe here</p>
+                        <div class="project-description">
+                            <h3 data-i18n="projectDescription">Project Description</h3>
+                            <p data-i18n="wildBoxDescription">Wild Box is a proposed digital platform that combines gym administration and a public website in a consistent brand experience. It is designed to give administrative and front desk teams a clear view of members, membership plans, attendance, class schedules, payment records, and operational indicators, while helping current and prospective customers explore the gym and its services.</p>
+                            <p data-i18n="wildBoxProjectStatus">The project currently consists of a navigable mockup with fictional data to review the proposed workflows, responsive Spanish-language interface, and visual identity before implementation. Functional development is subject to purchase confirmation and an agreed scope; booking rules, online payments, and invoicing will require further definition.</p>
+                            <p><strong data-i18n="capabilities">Key Capabilities:</strong></p>
+                            <ul>
+                                <li><strong data-i18n="wildBoxAnalysisCapability">Business Analysis &amp; Solution Design:</strong> <span data-i18n="wildBoxAnalysisCapabilityDetail">Translation of gym operations and stakeholder needs into a proposed solution covering administrative workflows, customer information, and project scope.</span></li>
+                                <li><strong data-i18n="wildBoxWorkflowCapability">Operational Workflow Modeling:</strong> <span data-i18n="wildBoxWorkflowCapabilityDetail">Modeling of member management, membership renewals, attendance, class schedules, and payment tracking around staff responsibilities.</span></li>
+                                <li><strong data-i18n="wildBoxDashboardCapability">Dashboard &amp; Information Design:</strong> <span data-i18n="wildBoxDashboardCapabilityDetail">Organization of active memberships, upcoming expirations, attendance, and recorded revenue into a proposed administrative overview for daily decisions.</span></li>
+                                <li><strong data-i18n="wildBoxUxCapability">Responsive User Experience:</strong> <span data-i18n="wildBoxUxCapabilityDetail">Design of a Spanish-language interface that adapts to mobile and desktop and supports clear navigation for administrative and front desk users.</span></li>
+                                <li><strong data-i18n="wildBoxBrandCapability">Brand-Aligned Web Design:</strong> <span data-i18n="wildBoxBrandCapabilityDetail">Design of a public landing page that reflects Wild Box's premium identity and presents membership plans, activities, pricing, and contact information.</span></li>
+                                <li><strong data-i18n="wildBoxPrototypeCapability">Prototyping &amp; Scope Validation:</strong> <span data-i18n="wildBoxPrototypeCapabilityDetail">Use of a navigable mockup with fictional data to validate the concept and clarify implementation priorities, booking rules, and the additional scope for online payments and invoicing.</span></li>
+                            </ul>
+                            <h4 data-i18n="wildBoxDevelopmentTitle">Spec-Driven Multi-Agent Development: From Business Concept to Interactive Prototype.</h4>
+                            <ul>
+                                <li><strong data-i18n="wildBoxSpecDriven">Spec-driven:</strong> <span data-i18n="wildBoxSpecDrivenDetail">AGENTS.md and PLAN.md defined scope, constraints, responsibilities, and acceptance criteria before implementation.</span></li>
+                                <li><strong data-i18n="wildBoxAgentic">Agentic:</strong> <span data-i18n="wildBoxAgenticDetail">AI agents carried out implementation and verification under my direction.</span></li>
+                                <li><strong data-i18n="wildBoxMultiAgent">Multi-agent:</strong> <span data-i18n="wildBoxMultiAgentDetail">An orchestrator coordinated specialized implementation and testing roles.</span></li>
+                                <li><strong data-i18n="wildBoxPrototypeFirst">Prototype-first:</strong> <span data-i18n="wildBoxPrototypeFirstDetail">A visual proof of concept was built to validate the proposal before committing to functional development.</span></li>
+                                <li><strong data-i18n="wildBoxHumanDirected">Human-directed:</strong> <span data-i18n="wildBoxHumanDirectedDetail">I controlled the goals, design direction, scope changes, and authorization to proceed.</span></li>
+                            </ul>
+                            <p><strong data-i18n="wildBoxAgentTeamTitle">The project’s agent team has four defined roles:</strong></p>
+                            <ul>
+                                <li><strong data-i18n="wildBoxOrchestratorRole">Orchestrator — Project coordinator:</strong> <span data-i18n="wildBoxOrchestratorDetail">Planned the work, selected the frontend approach, assigned tasks, built the landing page, and coordinated verification. For future development, it will manage requirements, scope, milestones, and delivery.</span></li>
+                                <li><strong data-i18n="wildBoxImplementerRole">Implementer — Application developer:</strong> <span data-i18n="wildBoxImplementerDetail">Built the gym management mockup, including its six views, fictional data, navigation, and detail panels. It also reviewed the landing page independently.</span></li>
+                                <li><strong data-i18n="wildBoxTesterRole">Tester — Quality assurance:</strong> <span data-i18n="wildBoxTesterDetail">Checked navigation, data consistency, dashboard calculations, and detail interactions using JavaScript checks and automated smoke tests. Full visual browser testing remains pending.</span></li>
+                                <li><strong data-i18n="wildBoxReviewerRole">Reviewer — Independent review specialist:</strong> <span data-i18n="wildBoxReviewerDetail">Configured to assess scope compliance, correctness, accessibility, responsive design, and regressions without editing files. For the initial build, this role’s responsibilities were performed by the orchestrator and implementer reviewing each other’s work; a separate reviewer agent was not launched.</span></li>
+                            </ul>
+                            <p data-i18n="wildBoxAgentTransition">All four agents were configured for the transition from the mockup to a functional product.</p>
+                        </div>
+                    </section><section class="project-detail" hidden id="project-automation">
+                        <h2 data-i18n="smcTitle">Smart Money Concepts Analytics</h2>
+                        <p><a href="https://github.com/josue-marroquin/smc_analytics.git" target="_blank" rel="noopener noreferrer" data-i18n="smcRepository">View repository on GitHub</a></p>
+                        <div class="project-carousel" data-image-carousel role="region" aria-label="Smart Money Concepts screenshots" aria-roledescription="carousel" data-i18n-aria-label="screenshotsRegion" data-i18n-aria-roledescription="carouselRole">
+                            <p class="carousel-status" data-carousel-status role="status" data-i18n="screenshotsDescription">These are screenshots of the analytics platform that was developed to support the investment and trading management workflows.</p>
+                            <div class="carousel-media">
+                                <figure class="carousel-slide">
+                                    <img src="smart-money-concepts-1.jpg" alt="Smart Money Concepts analytics screenshot 1" data-i18n-alt="screenshot1">
+                                </figure>
+                                <figure class="carousel-slide">
+                                    <img src="smart-money-concepts-2.jpg" alt="Smart Money Concepts analytics screenshot 2" data-i18n-alt="screenshot2">
+                                </figure>
+                                <figure class="carousel-slide">
+                                    <img src="smart-money-concepts-3.jpg" alt="Smart Money Concepts analytics screenshot 3" data-i18n-alt="screenshot3">
+                                </figure>
+                                <div class="carousel-controls" data-carousel-controls hidden>
+                                    <button class="carousel-arrow" type="button" data-carousel-previous aria-label="Previous screenshot" data-i18n-aria-label="previousScreenshot">&larr;</button>
+                                    <div class="carousel-indicators" data-carousel-indicators></div>
+                                    <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next screenshot" data-i18n-aria-label="nextScreenshot">&rarr;</button>
+                                </div>
                             </div>
                         </div>
                         <div class="project-description">
-                            <h3>Project Description</h3>
-                            <p>Briefly describe Kairum.net, the investment management workflows it supports, the technologies involved, and your role as Founder & Lead Software Engineer.</p>
+                            <h3 data-i18n="businessRequirements">Business Requirements</h3>
+                            <p data-i18n="smcRequirements">The SMC Analytics project aims to provide a cryptocurrency market analysis tool based on Smart Money Concepts (SMC), for analysts and traders who need to interpret recent and historical data consistently. The solution processes OHLCV candles from Binance Futures or a local MySQL database, identifying buy-side and sell-side liquidity levels, liquidity sweeps, Fair Value Gaps, market structure shifts and breaks, and premium, discount, and equilibrium zones. It also calculates a relative estimate of which nearby liquidity target may be reached next; this estimate is heuristic, not a guaranteed prediction or financial advice.</p>
+                            <p data-i18n="smcScope">The tool should provide command-line analysis workflows, allow users to configure the symbol, interval, and number of candles, and generate tabular summaries and annotated PNG charts for reviewing results. Both data workflows should use a shared analysis engine and produce consistent outputs; the MySQL workflow should be able to aggregate five-minute candles into larger intervals when needed. Project success will be measured by correctly interpreting available data, consistency between tables and charts, and the ability to run reproducible analyses. Automatic trade execution and guarantees of financial results are out of scope.</p>
                         </div>
-                    </section>
-
-                    <section class="project-detail hidden" id="project-reporting">
-                        <h2>Reporting System</h2>
-                        <div class="video-grid">
-                            <div class="video-embed">
-                                <!-- Paste the YouTube embed code for this project here. Example:
-                                <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Reporting System video" allowfullscreen></iframe>
-                                -->
-                                <p class="video-placeholder">Paste your YouTube iframe here</p>
+                        <div class="project-description">
+                            <h3 data-i18n="projectDescription">Project Description</h3>
+                            <p><strong>SMC Analytics</strong> <span data-i18n="smcDescription">is an end-to-end financial analytics and automation platform designed to transform complex market data into actionable intelligence. The solution leverages data science, automated data pipelines, systems integration, and real-time analytics to enable data-driven decision-making and improve operational efficiency.</span></p>
+                            <p><strong data-i18n="capabilities">Key Capabilities:</strong></p>
+                            <ul>
+                                <li><strong data-i18n="requirementsCapability">Business Requirements & Solution Design:</strong> <span data-i18n="requirementsDetail">Translation of complex business requirements into functional and technical specifications.</span></li>
+                                <li><strong data-i18n="dataCapability">Data Science & Analytics:</strong> <span data-i18n="dataDetail">Application of statistical methods and analytical techniques to identify patterns, trends, and actionable insights.</span></li>
+                                <li><strong data-i18n="engineeringCapability">Engineering:</strong> <span data-i18n="engineeringDetail">Design and implementation of automated ETL pipelines for data acquisition, transformation, and processing.</span></li>
+                                <li><strong data-i18n="integrationCapability">Systems Integration:</strong> <span data-i18n="integrationDetail">Integration of heterogeneous data sources and external APIs into a unified analytics platform.</span></li>
+                                <li><strong data-i18n="automationCapability">Process Automation:</strong> <span data-i18n="automationDetail">Automation of recurring data processing, validation, and analytical workflows.</span></li>
+                                <li><strong data-i18n="realtimeCapability">Real-Time Analytics:</strong> <span data-i18n="realtimeDetail">Interactive data visualization and real-time monitoring of market data.</span></li>
+                                <li><strong data-i18n="reportingCapability">Business Intelligence & Reporting:</strong> <span data-i18n="reportingDetail">Development of customizable dashboards and analytical reports to support informed decision-making.</span></li>
+                            </ul>
+                            <h4 data-i18n="smcDevelopmentTitle">Spec-Driven Single-Agent Development: From Market Analysis Requirements to a Reusable Python Toolkit.</h4>
+                            <ul>
+                                <li><strong data-i18n="smcSpecDriven">Spec-driven:</strong> <span data-i18n="smcSpecDrivenDetail">AGENTS.md and PLAN.md document the architecture, behavior goals, constraints, and DataFrame output contracts that guide continued development.</span></li>
+                                <li><strong data-i18n="smcAgentic">Agentic:</strong> <span data-i18n="smcAgenticDetail">An AI agent supported development and documentation under my direction.</span></li>
+                                <li><strong data-i18n="smcSingleAgent">Single-agent:</strong> <span data-i18n="smcSingleAgentDetail">One agent combined implementation, code review, verification tasks, and documentation responsibilities within the same workflow.</span></li>
+                                <li><strong data-i18n="smcSharedCore">Shared-core architecture:</strong> <span data-i18n="smcSharedCoreDetail">The Binance Futures and MySQL monitors use one SMC engine, with coordinated changes to analysis tables, summary printers, chart overlays, resampling, and timezone handling.</span></li>
+                                <li><strong data-i18n="smcSessionContinuity">Session continuity:</strong> <span data-i18n="smcSessionContinuityDetail">A documented read order and SESSIONS.log preserve project decisions and help the agent recover context before making changes.</span></li>
+                                <li><strong data-i18n="smcHumanDirected">Human-directed:</strong> <span data-i18n="smcHumanDirectedDetail">I defined the analytical goals, reviewed the proposed approach, and directed scope and implementation decisions.</span></li>
+                            </ul>
+                            <p><strong data-i18n="smcResponsibilitiesTitle">The workflow combines one AI agent with human project direction:</strong></p>
+                            <ul>
+                                <li><strong data-i18n="smcAgentRole">AI agent — Development and project continuity:</strong> <span data-i18n="smcAgentRoleDetail">Works across the shared analysis module and both CLI monitors, preserves schema dependencies, and maintains AGENTS.md, PLAN.md, SESSIONS.log, and user-facing documentation as the project evolves.</span></li>
+                                <li><strong data-i18n="smcHumanRole">Human lead — Requirements and technical direction:</strong> <span data-i18n="smcHumanRoleDetail">Defines the requirements and priorities, evaluates outputs, and directs the agent’s work and subsequent improvements.</span></li>
+                            </ul>
+                            <p data-i18n="smcVerificationStatus">The documented verification process calls for Python syntax checks and consistency checks across both data workflows. Automated tests for output schemas and signal-detection edge cases remain planned.</p>
+                            <p data-i18n="smcDocumentationOrigin">The workflow documentation was consolidated from the existing codebase to guide subsequent development and session recovery.</p>
+                        </div>
+                    </section><section class="project-detail" hidden id="project-lighthouse">
+                        <h2>Light House</h2>
+                        <p data-i18n="lightHouseDemoDescription">Recorded application demo showing live Binance market updates and timeframe configuration.</p>
+                        <div class="project-carousel" data-image-carousel role="region" aria-label="Light House demo video and screenshots" aria-roledescription="carousel" data-i18n-aria-label="lightHouseScreenshotsRegion" data-i18n-aria-roledescription="carouselRole">
+                            <p class="carousel-status" data-carousel-status role="status" data-i18n="lightHouseScreenshotsPending">Demo screenshots are currently unavailable.</p>
+                            <figure class="carousel-slide project-demo">
+                                <video controls playsinline muted preload="metadata" width="1280" height="800" poster="light-house-1.jpg" aria-label="Light House live grid demo" data-i18n-aria-label="lightHouseDemoVideoLabel">
+                                    <source src="light-house-demo.mp4" type="video/mp4">
+                                    <p data-i18n="lightHouseDemoVideoFallback">Your browser cannot play this video. Use the download link below to watch the demo.</p>
+                                </video>
+                                <figcaption>
+                                    <span data-i18n="lightHouseDemoCaption">Demo recording · 30 seconds · No audio</span>
+                                    <a href="light-house-demo.mp4" download="Light-House-Demo.mp4" data-i18n="lightHouseDemoDownload">Download demo video</a>
+                                </figcaption>
+                            </figure>
+                            <figure class="carousel-slide">
+                                <img src="light-house-1.jpg" alt="Light House market grid screenshot 1" data-i18n-alt="lightHouseScreenshot1">
+                            </figure>
+                            <figure class="carousel-slide">
+                                <img src="light-house-2.jpg" alt="Light House market grid screenshot 2" data-i18n-alt="lightHouseScreenshot2">
+                            </figure>
+                            <figure class="carousel-slide">
+                                <img src="light-house-3.jpg" alt="Light House market grid screenshot 3" data-i18n-alt="lightHouseScreenshot3">
+                            </figure>
+                            <div class="carousel-controls" data-carousel-controls hidden>
+                                <button class="carousel-arrow" type="button" data-carousel-previous aria-label="Previous video or screenshot" data-i18n-aria-label="previousMedia">&larr;</button>
+                                <div class="carousel-indicators" data-carousel-indicators></div>
+                                <button class="carousel-arrow" type="button" data-carousel-next aria-label="Next video or screenshot" data-i18n-aria-label="nextMedia">&rarr;</button>
                             </div>
                         </div>
                         <div class="project-description">
-                            <h3>Project Description</h3>
-                            <p>Briefly describe the reporting system, the type of information it presented, the audience it supported, and the technologies involved.</p>
-                        </div>
-                    </section>
-
-                    <section class="project-detail hidden" id="project-kpi">
-                        <h2>KPI Management</h2>
-                        <div class="video-grid">
-                            <div class="video-embed">
-                                <!-- Paste the YouTube embed code for this project here. Example:
-                                <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="KPI Management video" allowfullscreen></iframe>
-                                -->
-                                <p class="video-placeholder">Paste your YouTube iframe here</p>
-                            </div>
+                            <h3 data-i18n="businessRequirements">Business Requirements</h3>
+                            <p data-i18n="lightHouseRequirements">The Light Houses Grid shall provide traders with a centralized, browser-accessible view of selected Binance USD-M Futures symbols across configurable timeframes. It shall present timely market information and key indicators—RSI, Vortex gap, and Bollinger Band position—in a consistent grid, reducing the need to manually compare instruments and time intervals across separate tools.</p>
+                            <p data-i18n="lightHouseScope">The application shall load historical data to initialize each view, continue updating from live market feeds, and allow users to manage symbols and timeframes with those settings retained between worker restarts. It shall operate as a standalone web application with a long-running Node.js service and require outbound connectivity to Binance. Because configuration changes are currently unauthenticated and the service does not provide TLS, deployment shall remain limited to trusted local or private networks until appropriate access controls and TLS are provided.</p>
                         </div>
                         <div class="project-description">
-                            <h3>Project Description</h3>
-                            <p>Briefly describe the KPI management tool, the metrics it tracked, the workflow it improved, and your role in the implementation.</p>
+                            <h3 data-i18n="projectDescription">Project Description</h3>
+                            <p data-i18n="lightHouseDescription">Light House is a standalone web application for monitoring Binance USD-M Futures through a unified grid of market indicators. It combines historical initialization and live market updates with configurable symbols and timeframes, helping users compare RSI, Vortex gap, and Bollinger Band position across instruments. A long-running Node.js service supports the application, while saved configuration preserves the selected monitoring setup between worker restarts.</p>
+                            <p><strong data-i18n="capabilities">Key Capabilities:</strong></p>
+                            <ul>
+                                <li><strong data-i18n="lightHouseGridCapability">Centralized Market Grid:</strong> <span data-i18n="lightHouseGridDetail">A consistent browser-based view of selected futures symbols across configurable timeframes.</span></li>
+                                <li><strong data-i18n="lightHouseIndicatorsCapability">Technical Indicator Comparison:</strong> <span data-i18n="lightHouseIndicatorsDetail">Side-by-side presentation of RSI, Vortex gap, and Bollinger Band position for market monitoring.</span></li>
+                                <li><strong data-i18n="lightHouseDataCapability">Historical and Live Data:</strong> <span data-i18n="lightHouseDataDetail">Historical data initializes each view before ongoing updates from live Binance market feeds.</span></li>
+                                <li><strong data-i18n="lightHouseSettingsCapability">Persistent Monitoring Configuration:</strong> <span data-i18n="lightHouseSettingsDetail">Symbol and timeframe settings are retained between worker restarts.</span></li>
+                                <li><strong data-i18n="lightHouseServiceCapability">Standalone Node.js Service:</strong> <span data-i18n="lightHouseServiceDetail">A long-running service supports the web application and requires outbound connectivity to Binance.</span></li>
+                                <li><strong data-i18n="lightHouseDeploymentCapability">Deployment Boundaries:</strong> <span data-i18n="lightHouseDeploymentDetail">Deployment is limited to trusted local or private networks while configuration changes remain unauthenticated and TLS is unavailable. Appropriate access controls and TLS are required before broader exposure.</span></li>
+                            </ul>
                         </div>
-                    </section>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <div class="modal-backdrop hidden" data-certificate-modal role="dialog" aria-labelledby="certificate-modal-title">
+                    </section><section class="project-detail" hidden id="project-kpi">
+                        <h2 data-i18n="kpi">KPI Management</h2>
+                        <div class="project-description">
+                            <h3 data-i18n="projectDescription">Project Description</h3>
+                            <p data-i18n="kpiPlanned">Briefly describe the KPI management tool, the metrics it tracked, the workflow it improved, and your role in the implementation.</p>
+                        </div>
+                    </section></div></div></dialog>
+    <dialog class="overlay" id="certificate-dialog" aria-labelledby="certificate-modal-title">
         <div class="certificate-modal">
             <div class="modal-header">
                 <div class="modal-title-group">
-                    <h2 class="modal-title" id="certificate-modal-title">EF SET Certificate</h2>
+                    <h2 class="modal-title" id="certificate-modal-title" data-i18n="efsetCertificate">EF SET Certificate</h2>
                     <a class="modal-link" href="https://cert.efset.org/6wYd3X" target="_blank" rel="noopener noreferrer">https://cert.efset.org/6wYd3X</a>
                 </div>
-                <button class="modal-close" type="button" data-close-certificate aria-label="Close certificate">
+                <button class="modal-close" type="button" data-close-certificate aria-label="Close certificate" data-i18n-aria-label="closeCertificate">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
                     </svg>
                 </button>
             </div>
             <div class="certificate-image-wrap">
-                <img class="certificate-image" src="EFSETCertificate.png" alt="English Certificate">
+                <img class="certificate-image" src="EFSETCertificate.png" alt="English Certificate" data-i18n-alt="englishCertificate">
             </div>
         </div>
-    </div>
-
-    <div class="modal-backdrop hidden" data-skillsoft-modal role="dialog" aria-labelledby="skillsoft-modal-title">
+    </dialog>
+<dialog class="overlay" id="skillsoft-dialog" aria-labelledby="skillsoft-modal-title">
         <div class="certificate-modal">
             <div class="modal-header">
                 <div class="modal-title-group">
-                    <h2 class="modal-title" id="skillsoft-modal-title">Skillsoft Badges</h2>
+                    <h2 class="modal-title" id="skillsoft-modal-title" data-i18n="skillsoftBadges">Skillsoft Badges</h2>
                     <a class="modal-link" href="https://skillsoft.digitalbadges.skillsoft.com/profile/josuemarroquin41880/wallet" target="_blank" rel="noopener noreferrer">https://skillsoft.digitalbadges.skillsoft.com/profile/josuemarroquin41880/wallet</a>
                 </div>
-                <button class="modal-close" type="button" data-close-skillsoft aria-label="Close Skillsoft badges">
+                <button class="modal-close" type="button" data-close-skillsoft aria-label="Close Skillsoft badges" data-i18n-aria-label="closeBadges">
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
                     </svg>
                 </button>
             </div>
-            <iframe class="embedded-page-frame" src="https://skillsoft.digitalbadges.skillsoft.com/profile/josuemarroquin41880/wallet" title="Skillsoft badges wallet"></iframe>
+            <iframe class="embedded-page-frame" data-src="https://skillsoft.digitalbadges.skillsoft.com/profile/josuemarroquin41880/wallet" title="Skillsoft badges wallet" data-i18n-title="badgesFrame"></iframe>
         </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-    <script>
-        const resumeButton = document.querySelector('[data-view="resume"]');
-        const projectButtons = document.querySelectorAll('[data-project]');
-        const resumeView = document.getElementById('resume-view');
-        const projectsView = document.getElementById('projects-view');
-        const projectDetails = document.querySelectorAll('.project-detail');
-        const exportButton = document.querySelector("[data-export-pdf]");
-        const themeToggle = document.querySelector("[data-theme-toggle]");
-        const themeLabel = document.querySelector("[data-theme-label]");
-        const themeIcon = document.querySelector("[data-theme-icon]");
-        const certificateButton = document.querySelector("[data-open-certificate]");
-        const certificateModal = document.querySelector("[data-certificate-modal]");
-        const certificateCloseButton = document.querySelector("[data-close-certificate]");
-        const skillsoftButton = document.querySelector("[data-open-skillsoft]");
-        const skillsoftModal = document.querySelector("[data-skillsoft-modal]");
-        const skillsoftCloseButton = document.querySelector("[data-close-skillsoft]");
-
-        const sunIcon = `
-            <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.42-1.42M4.92 19.08l1.42-1.42m0-11.32L4.92 4.92m14.16 14.16-1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"></circle>
-            </svg>
-        `;
-        const moonIcon = `
-            <svg viewBox="0 0 24 24" fill="none">
-                <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-        `;
-
-        function setTheme(theme) {
-            const isDay = theme === "day";
-
-            document.body.dataset.theme = isDay ? "day" : "night";
-            themeToggle.setAttribute("aria-pressed", String(isDay));
-            themeToggle.setAttribute("aria-label", isDay ? "Switch to night mode" : "Switch to day mode");
-            themeLabel.textContent = isDay ? "Night" : "Day";
-            themeIcon.innerHTML = isDay ? moonIcon : sunIcon;
-
-            try {
-                localStorage.setItem("cv-theme-v2", document.body.dataset.theme);
-            } catch (error) {
-                // Theme switching should still work when browser storage is unavailable.
-            }
-        }
-
-        function getSavedTheme() {
-            try {
-                return localStorage.getItem("cv-theme-v2");
-            } catch (error) {
-                return null;
-            }
-        }
-
-        function setActiveButton(activeButton) {
-            document.querySelectorAll('.menu-button, .project-button').forEach((button) => {
-                button.classList.toggle('active', button === activeButton);
-            });
-        }
-
-        function showResume() {
-            resumeView.classList.remove('hidden');
-            projectsView.classList.add('hidden');
-            setActiveButton(resumeButton);
-        }
-
-        function showProject(projectId, activeButton) {
-            resumeView.classList.add('hidden');
-            projectsView.classList.remove('hidden');
-
-            projectDetails.forEach((project) => {
-                project.classList.toggle('hidden', project.id !== `project-${projectId}`);
-            });
-
-            setActiveButton(activeButton);
-        }
-
-        resumeButton.addEventListener('click', showResume);
-
-        projectButtons.forEach((button) => {
-            button.addEventListener('click', () => {
-                showProject(button.dataset.project, button);
-            });
-        });
-
-        themeToggle.addEventListener("click", () => {
-            setTheme(document.body.dataset.theme === "day" ? "night" : "day");
-        });
-
-        function openCertificateModal() {
-            certificateModal.classList.remove("hidden");
-            certificateCloseButton.focus();
-        }
-
-        function closeCertificateModal() {
-            certificateModal.classList.add("hidden");
-            certificateButton.focus();
-        }
-
-        function openSkillsoftModal() {
-            skillsoftModal.classList.remove("hidden");
-            skillsoftCloseButton.focus();
-        }
-
-        function closeSkillsoftModal() {
-            skillsoftModal.classList.add("hidden");
-            skillsoftButton.focus();
-        }
-
-        certificateButton.addEventListener("click", openCertificateModal);
-        certificateCloseButton.addEventListener("click", closeCertificateModal);
-        skillsoftButton.addEventListener("click", openSkillsoftModal);
-        skillsoftCloseButton.addEventListener("click", closeSkillsoftModal);
-
-        certificateModal.addEventListener("click", (event) => {
-            if (event.target === certificateModal) {
-                closeCertificateModal();
-            }
-        });
-
-        skillsoftModal.addEventListener("click", (event) => {
-            if (event.target === skillsoftModal) {
-                closeSkillsoftModal();
-            }
-        });
-
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !certificateModal.classList.contains("hidden")) {
-                closeCertificateModal();
-            }
-
-            if (event.key === "Escape" && !skillsoftModal.classList.contains("hidden")) {
-                closeSkillsoftModal();
-            }
-        });
-
-        const waitForImages = async (container) => {
-            const images = Array.from(container.querySelectorAll("img"));
-
-            await Promise.all(images.map((image) => new Promise((resolve) => {
-                const finish = () => resolve();
-                const source = image.currentSrc || image.src;
-
-                image.crossOrigin = "anonymous";
-                image.referrerPolicy = "no-referrer";
-
-                if (source && !image.dataset.corsReloaded) {
-                    image.dataset.corsReloaded = "true";
-                    image.src = source;
-                }
-
-                if (image.complete && image.naturalWidth > 0) {
-                    finish();
-                    return;
-                }
-
-                image.addEventListener("load", finish, { once: true });
-                image.addEventListener("error", finish, { once: true });
-            })));
-        };
-
-        exportButton.addEventListener("click", async () => {
-            const cvDocument = document.getElementById("resume-view");
-            const originalLabel = exportButton.textContent;
-
-            exportButton.disabled = true;
-            exportButton.textContent = "Exporting...";
-
-            try {
-                await document.fonts.ready;
-                await waitForImages(cvDocument);
-
-                const canvas = await html2canvas(cvDocument, {
-                    backgroundColor: getComputedStyle(document.body).getPropertyValue("--pdf-background").trim(),
-                    imageTimeout: 30000,
-                    logging: false,
-                    scale: 2,
-                    scrollX: 0,
-                    scrollY: -window.scrollY,
-                    useCORS: true
-                });
-
-                const imageData = canvas.toDataURL("image/png");
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF("p", "mm", "a4");
-                const pageWidth = pdf.internal.pageSize.getWidth();
-                const pageHeight = pdf.internal.pageSize.getHeight();
-                const pageMargin = 8;
-                const printableWidth = pageWidth - (pageMargin * 2);
-                const imageHeight = canvas.height * printableWidth / canvas.width;
-                let position = pageMargin;
-
-                pdf.addImage(imageData, "PNG", pageMargin, position, printableWidth, imageHeight);
-
-                while (imageHeight + position > pageHeight - pageMargin) {
-                    position -= pageHeight - (pageMargin * 2);
-                    pdf.addPage();
-                    pdf.addImage(imageData, "PNG", pageMargin, position, printableWidth, imageHeight);
-                }
-
-                pdf.save("josue-marroquin-cv.pdf");
-            } catch (error) {
-                window.print();
-            } finally {
-                exportButton.disabled = false;
-                exportButton.textContent = originalLabel;
-            }
-        });
-
-        setTheme(getSavedTheme() || "day");
-        showResume();
-    </script>
-</body>
-</html>
+    </dialog>
+<script src="portfolio.js"></script></body></html>
